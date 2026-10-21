@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FILE-BP-001 · BREWSTER, Joshua | The Brewster Protocols</title>
+    <meta name="description" content="Partially declassified character file: Joshua Brewster. Former Mossad, KIDON. Cover identity: cybersecurity executive, Singapore.">
+    <meta name="robots" content="noindex,follow">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230b0c10'/%3E%3Crect x='1' y='1' width='30' height='30' rx='3' fill='none' stroke='%23d4a031' stroke-width='1'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23d4a031'%3EMT%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        body.dossier-body { background: var(--bg); min-height: 100vh; }
+        .dossier-page { padding: 2rem 0 4rem; }
+        .dossier-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ivory-dim);
+            margin-bottom: 2rem;
+        }
+        .dossier-back:hover { color: var(--amber); }
+
+        .classification-bar {
+            background: #000;
+            color: var(--amber);
+            padding: 0.5rem 1rem;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            border-top: 1px solid var(--amber);
+            border-bottom: 1px solid var(--amber);
+        }
+
+        .dossier-paper {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 2rem;
+        }
+        .dossier-head {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--bg-raised);
+            border-bottom: 1px solid var(--border);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ivory-muted);
+        }
+        .dossier-head .file-id { color: var(--amber); font-weight: 500; }
+        .dossier-head .status {
+            color: var(--green);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .dossier-head .status::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--green);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .dossier-main {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2.5rem;
+            padding: 2.5rem;
+        }
+
+        .subject-photo {
+            position: relative;
+            aspect-ratio: 3 / 4;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+        .subject-photo::before {
+            content: 'PHOTO [RESTRICTED]';
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.2em;
+            color: var(--ivory-faint);
+        }
+        .subject-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 3px);
+        }
+        .subject-caption {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: var(--ivory-muted);
+            text-align: center;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .subject-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 2rem;
+        }
+        .subject-fields .field {
+            padding: 0.9rem 0;
+            border-bottom: 1px dashed var(--border-soft);
+        }
+        .subject-fields .field-label {
+            display: block;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 0.22em;
+            color: var(--ivory-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.2rem;
+        }
+        .subject-fields .field-value {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            color: var(--ivory);
+        }
+
+        .subject-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.25rem;
+            border-bottom: 1px solid var(--border-soft);
+        }
+        .subject-header .name {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            letter-spacing: 0.03em;
+            margin: 0 0 0.5rem;
+            color: var(--ivory);
+        }
+        .subject-header .alias {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.15em;
+            color: var(--amber);
+            text-transform: uppercase;
+        }
+
+        .dossier-section {
+            padding: 2rem 2.5rem;
+            border-top: 1px solid var(--border-soft);
+        }
+        .dossier-section-title {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            letter-spacing: 0.22em;
+            color: var(--amber);
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+        .dossier-section-title::before {
+            content: '▸';
+            color: var(--amber);
+        }
+        .dossier-section p {
+            font-family: var(--font-serif);
+            font-size: 1.02rem;
+            line-height: 1.7;
+            color: var(--ivory-dim);
+            margin-bottom: 1rem;
+            max-width: 68ch;
+        }
+
+        .service-log {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .service-log li {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 1.25rem;
+            align-items: baseline;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--border-soft);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+        .service-log .year {
+            color: var(--amber);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+        }
+        .service-log .event { color: var(--ivory); font-family: var(--font-serif); font-size: 0.95rem; }
+        .service-log .classification {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            color: var(--ivory-muted);
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .annotations {
+            background: var(--bg-elevated);
+            padding: 1.5rem;
+            border-left: 3px solid var(--amber);
+            margin-top: 1.5rem;
+            font-family: var(--font-serif);
+        }
+        .annotations .annotator {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            color: var(--ivory-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .annotations em { color: var(--ivory); font-size: 0.98rem; }
+
+        .cta-card {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .cta-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            margin-bottom: 0.75rem;
+            color: var(--ivory);
+        }
+        .cta-card p {
+            color: var(--ivory-dim);
+            margin-bottom: 1.5rem;
+        }
+        .cta-card .btn + .btn { margin-left: 0.75rem; }
+
+        @media (max-width: 820px) {
+            .dossier-main { grid-template-columns: 1fr; padding: 1.5rem; gap: 2rem; }
+            .dossier-section { padding: 1.5rem; }
+            .subject-fields { grid-template-columns: 1fr; }
+            .service-log li { grid-template-columns: 1fr; gap: 0.3rem; }
+            .cta-card .btn + .btn { margin: 0.75rem 0 0; }
+        }
+    </style>
+</head>
+<body class="dossier-body">
+
+    <div class="classification-bar">◉ TOP SECRET // SCI // NOFORN &nbsp;·&nbsp; PARTIAL DECLASSIFICATION</div>
+
+    <main class="dossier-page">
+        <div class="container">
+            <a href="/#files" class="dossier-back">← Back to character files</a>
+
+            <div class="dossier-paper">
+                <div class="dossier-head">
+                    <span class="file-id">FILE-BP-001</span>
+                    <span>SUBJECT FILE · PARTIAL DECLASSIFICATION · ACCESS LEVEL 3</span>
+                    <span class="status">ACCESS GRANTED</span>
+                </div>
+
+                <div class="dossier-main">
+                    <aside>
+                        <div class="subject-photo"></div>
+                        <p class="subject-caption">Photo withheld pending<br>operational closure</p>
+                    </aside>
+                    <div>
+                        <header class="subject-header">
+                            <h1 class="name">BREWSTER, Joshua</h1>
+                            <span class="alias">Alias: "The Suit" · Callsign: [REDACTED]</span>
+                        </header>
+                        <div class="subject-fields">
+                            <div class="field">
+                                <span class="field-label">Date of birth</span>
+                                <span class="field-value">[REDACTED]</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Nationality</span>
+                                <span class="field-value">Israeli</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Current location</span>
+                                <span class="field-value">Singapore</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Cover identity</span>
+                                <span class="field-value">Cybersecurity Executive</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Prior service</span>
+                                <span class="field-value">Mossad · KIDON unit</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Years active</span>
+                                <span class="field-value">Classified · 11+ confirmed</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Known languages</span>
+                                <span class="field-value">Hebrew, English, Russian, Mandarin</span>
+                            </div>
+                            <div class="field">
+                                <span class="field-label">Known associates</span>
+                                <span class="field-value">Mei Mei (K9), Oliver (K9)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dossier-section">
+                    <h2 class="dossier-section-title">Operational Profile</h2>
+                    <p>Subject is a former KIDON operative who formally separated from Mossad five years prior to current reporting. Separation was voluntary, under favorable terms. Subject has maintained no active service connections, though informal contact with former colleagues is suspected and tolerated.</p>
+                    <p>Current occupation is genuine: subject holds a senior cybersecurity position in Singapore and demonstrates measurable competence in the role. Covers requiring technical fluency are historically where subject performs best, which complicates assessment of whether the current cover is a cover or an actual preference.</p>
+                    <p>Subject's observed behavior under stress is unusual for operators of comparable experience: wit is retained, dialogue remains sardonic, and decisions remain tactically sound. This has been noted as both an asset (de-escalation, witness management) and a liability (poor interrogation subject, resistant to recruitment).</p>
+                </div>
+
+                <div class="dossier-section">
+                    <h2 class="dossier-section-title">Partial Service Record</h2>
+                    <ul class="service-log">
+                        <li>
+                            <span class="year">[REDACTED]</span>
+                            <span class="event">Initial recruitment and training. Specialty track: [REDACTED]</span>
+                            <span class="classification">LEVEL 5</span>
+                        </li>
+                        <li>
+                            <span class="year">[REDACTED]</span>
+                            <span class="event">First confirmed operational deployment. Mediterranean theater.</span>
+                            <span class="classification">LEVEL 5</span>
+                        </li>
+                        <li>
+                            <span class="year">[REDACTED]</span>
+                            <span class="event">KIDON unit assignment. Specialty: counter-terror, high-value interdiction.</span>
+                            <span class="classification">LEVEL 5</span>
+                        </li>
+                        <li>
+                            <span class="year">2021</span>
+                            <span class="event">Voluntary separation. Private sector transition.</span>
+                            <span class="classification">LEVEL 3</span>
+                        </li>
+                        <li>
+                            <span class="year">2026</span>
+                            <span class="event">Operational re-engagement. CIA liaison. Reference: FILE-BP-001.</span>
+                            <span class="classification">LEVEL 3</span>
+                        </li>
+                        <li>
+                            <span class="year">2026</span>
+                            <span class="event">Secondary engagement. Walk-in client. Reference: FILE-TP-002.</span>
+                            <span class="classification">LEVEL 3</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dossier-section">
+                    <h2 class="dossier-section-title">Behavioral Assessment</h2>
+                    <p>Subject's primary coping mechanism in high-threat environments is understatement. This presents as deadpan humor and should not be mistaken for inattention: measured response times during the Mediterranean incident were among the fastest on record for the unit.</p>
+                    <p>Subject's attachment to canine companions (see: Known Associates) is operationally relevant. Mei Mei has demonstrated reliable threat detection and functions as a secondary alarm system in subject's residence. Oliver's contributions remain under evaluation and are, by subject's own report, "mostly enthusiasm."</p>
+                    <div class="annotations">
+                        <span class="annotator">Handler annotation · [REDACTED]</span>
+                        <em>"You will not out-talk him. You will not out-wait him. You can occasionally out-bribe him with coffee, if the coffee is good. The dog is non-negotiable."</em>
+                    </div>
+                </div>
+
+                <div class="dossier-section">
+                    <h2 class="dossier-section-title">Known Operations</h2>
+                    <p>Two engagements have been documented in open-source material and are approved for partial declassification:</p>
+                    <ul class="service-log">
+                        <li>
+                            <span class="year">MISSION 01</span>
+                            <span class="event"><em>The Brewster Protocol</em> — Forty-three agents eliminated. CIA requested re-engagement.</span>
+                            <span class="classification">PUBLIC</span>
+                        </li>
+                        <li>
+                            <span class="year">MISSION 02</span>
+                            <span class="event"><em>The Typhon Protocol</em> — Walk-in client, three-day window, new partner.</span>
+                            <span class="classification">PUBLIC</span>
+                        </li>
+                        <li>
+                            <span class="year">MISSION 03</span>
+                            <span class="event">In development. Details withheld.</span>
+                            <span class="classification">PENDING</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dossier-section">
+                    <div class="cta-card">
+                        <h3>Want the full briefing?</h3>
+                        <p>Subscribe to receive the complete Josh Brewster partial dossier — KIDON service record extracts, handler annotations, and material that never made it into the books.</p>
+                        <a href="/#newsletter" class="btn btn-primary">Join the field</a>
+                        <a href="/briefing" class="btn btn-ghost">Preview the briefing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="classification-bar">◉ TOP SECRET // SCI // NOFORN &nbsp;·&nbsp; PARTIAL DECLASSIFICATION</div>
+
+</body>
+</html>
