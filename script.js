@@ -49,33 +49,75 @@
         }, 4000);
     }
 
-    // ---- Newsletter form (stub — swap for MailerLite/Formspree later) ----
-    const newsletterForm = document.getElementById('newsletterForm');
-    if (newsletterForm) {
-        newsletterForm.addEventListener('submit', (e) => {
+    // ---- Forms: shared submit handling ----
+    function wireForm(form, { invalid, busy, send, success, failure }) {
+        if (!form) return;
+        const btn = form.querySelector('button[type="submit"]');
+        const label = btn.querySelector('span');
+        const idleText = label.textContent;
+
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const data = Object.fromEntries(new FormData(newsletterForm));
-            if (!data.email || !data.consent) {
-                toast('Please fill the form and agree to the privacy policy.', 'error');
+            if (btn.disabled) return;
+            if (!form.checkValidity()) {
+                toast(invalid, 'error');
+                form.reportValidity();
                 return;
             }
-            toast('Signal received. Welcome aboard, ' + (data.name || 'operative') + '.');
-            newsletterForm.reset();
+            const data = new FormData(form);
+            btn.disabled = true;
+            label.textContent = busy;
+            try {
+                await send(data);
+                toast(success(data));
+                form.reset();
+            } catch (err) {
+                // Keep what the visitor typed so they can retry.
+                toast(failure, 'error');
+            } finally {
+                btn.disabled = false;
+                label.textContent = idleText;
+            }
         });
     }
 
-    // ---- Contact form (stub) ----
-    const contactForm = document.getElementById('contactForm');
-    if (contactForm) {
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const data = Object.fromEntries(new FormData(contactForm));
-            if (!data.email || !data.message || !data.consent) {
-                toast('Please complete the message and agree to the privacy policy.', 'error');
-                return;
-            }
-            toast('Transmission sent. Expect a reply from the author.');
-            contactForm.reset();
-        });
-    }
+    // ---- Newsletter form (MailerLite) ----
+    wireForm(document.getElementById('newsletterForm'), {
+        invalid: 'Please fill the form and agree to the privacy policy.',
+        busy: 'Joining...',
+        async send(data) {
+            const body = new FormData();
+            body.append('fields[email]', data.get('email'));
+            body.append('fields[name]', data.get('name'));
+            body.append('ml-submit', '1');
+            body.append('anticsrf', 'true');
+            const res = await fetch('https://assets.mailerlite.com/jsonp/2026769/forms/180725101560333996/subscribe', {
+                method: 'POST',
+                body
+            });
+            const json = await res.json();
+            if (!res.ok || !json.success) throw new Error('Signup rejected');
+        },
+        success: (data) => 'Signal received. Welcome aboard, ' + data.get('name') + '.',
+        failure: 'Signup failed. Please check your email address and try again.'
+    });
+
+    // ---- Contact form (Formspree) ----
+    // One-way: emails the author, never subscribes the sender to a list.
+    wireForm(document.getElementById('contactForm'), {
+        invalid: 'Please complete the message and agree to the privacy policy.',
+        busy: 'Sending...',
+        async send(data) {
+            // Replies go to the sender rather than Formspree's no-reply address.
+            data.set('_replyto', data.get('email'));
+            const res = await fetch('https://formspree.io/f/xdalbgpj', {
+                method: 'POST',
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!res.ok) throw new Error('Message rejected');
+        },
+        success: () => 'Transmission sent. Expect a reply from the author.',
+        failure: 'Message not sent. Please try again or email moran@morantomer.com.'
+    });
 })();
