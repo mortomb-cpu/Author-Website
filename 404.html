@@ -11,14 +11,14 @@
             font-style: normal;
             font-weight: 400;
             font-display: swap;
-            src: url(fonts/space-mono-regular-latin.woff2) format('woff2');
+            src: url(/fonts/space-mono-regular-latin.woff2) format('woff2');
         }
         @font-face {
             font-family: 'Space Mono';
             font-style: normal;
             font-weight: 700;
             font-display: swap;
-            src: url(fonts/space-mono-bold-latin.woff2) format('woff2');
+            src: url(/fonts/space-mono-bold-latin.woff2) format('woff2');
         }
 
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -87,7 +87,7 @@
             border-radius: 4px;
         }
 
-        .terminal-output .dim { color: #3f3f46; }
+        .terminal-output .dim { color: #a1a1aa; }
         .terminal-output .amber { color: #d4a031; }
         .terminal-output .red { color: #ef4444; }
 
@@ -120,8 +120,8 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="error-code">404</div>
+    <main class="container">
+        <h1 class="error-code">404</h1>
         <div class="error-label">FILE NOT FOUND</div>
         <div class="terminal-output">
             <div>> <span class="amber">SEARCHING CLASSIFIED DATABASE...</span></div>
@@ -130,6 +130,6 @@
             <div>> <span class="dim">The file you requested has been redacted, moved, or never existed.</span></div>
         </div>
         <a href="/" class="back-link">&#9632; RETURN TO BASE</a>
-    </div>
+    </main>
 </body>
 </html>
