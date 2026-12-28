@@ -3,19 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Get Briefed | Moran Tomer</title>
-    <meta name="description" content="Subject File BRWS-269/4 — Joshua Brewster, partial declassification.">
-    <meta name="robots" content="noindex,follow">
+    <title>Get the Brewster File | Moran Tomer Newsletter</title>
+    <meta name="description" content="Subject File BRWS-269/4 — Joshua Brewster, partial declassification. Join Moran Tomer's newsletter and get the file.">
     <link rel="canonical" href="https://morantomer.com/briefing">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2307080c'/%3E%3Crect x='1' y='1' width='30' height='30' rx='3' fill='none' stroke='%23d4a031' stroke-width='1'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23d4a031'%3EMT%3C/text%3E%3C/svg%3E">
     <meta property="og:title" content="Get Briefed — Subject File BRWS-269/4">
     <meta property="og:description" content="Joshua Brewster, partial declassification. KIDON service record, behavioral assessments not in the books, and early access to future missions.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://morantomer.com/briefing">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="../styles.css?v=20261228">
+    <meta property="og:site_name" content="Moran Tomer | The Brewster Protocols">
+    <meta property="og:image" content="https://morantomer.com/images/og-series.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Get Briefed — Subject File BRWS-269/4">
+    <meta name="twitter:description" content="Joshua Brewster, partial declassification.">
+    <meta name="twitter:image" content="https://morantomer.com/images/og-series.jpg">
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/oswald-latin.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="../fonts/jetbrains-mono-latin.woff2" crossorigin>
+    <link rel="stylesheet" href="../styles.css?v=20261229">
+    <script>document.documentElement.classList.add('js');</script>
     <style>
         /* ========== BRIEFING PAGE ========== */
         body.briefing-body {
@@ -52,9 +57,9 @@
         .briefing-shell {
             flex: 1;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: clamp(2rem, 6vw, 5rem) 1.5rem;
+            padding: clamp(1.5rem, 5vw, 4rem) 1.1rem;
             background:
                 radial-gradient(ellipse at top, rgba(212, 160, 49, 0.05), transparent 60%),
                 radial-gradient(ellipse at bottom, rgba(212, 160, 49, 0.03), transparent 60%);
@@ -86,7 +91,7 @@
             display: flex;
             align-items: center;
             gap: 0.6rem;
-            font-size: 0.68rem;
+            font-size: 0.75rem;
             letter-spacing: 0.2em;
             color: var(--amber);
             text-transform: uppercase;
@@ -178,7 +183,7 @@
 
         .briefing-form-label {
             font-family: var(--font-mono);
-            font-size: 0.65rem;
+            font-size: 0.75rem;
             letter-spacing: 0.2em;
             color: var(--amber);
             text-transform: uppercase;
@@ -190,12 +195,11 @@
             font-size: 0.95rem;
             color: var(--text-bright);
             background: var(--bg);
-            border: 1px solid var(--border-light);
+            border: 1px solid rgba(240, 235, 225, 0.42);
             border-radius: 0;
             padding: 0.9rem 1rem;
             letter-spacing: 0.05em;
             transition: all var(--transition);
-            outline: none;
         }
 
         .briefing-form input[type="email"]::placeholder {
@@ -264,7 +268,7 @@
         .briefing-success::before {
             content: '> ACCESS GRANTED';
             display: block;
-            font-size: 0.7rem;
+            font-size: 0.78rem;
             letter-spacing: 0.2em;
             color: var(--green);
             margin-bottom: 0.5rem;
@@ -275,29 +279,28 @@
         .briefing-fineprint {
             margin: 0;
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.78rem;
             font-style: italic;
             color: var(--text-muted);
             line-height: 1.7;
             letter-spacing: 0.03em;
         }
 
-        /* --- Visually hidden (a11y) --- */
-        .visually-hidden {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
+        /* --- Consent --- */
+        .briefing-form .form-consent a { text-decoration: underline; }
+
+        /* --- Books under the form --- */
+        .briefing-books { width: 100%; max-width: 640px; margin-top: 3rem; text-align: center; }
+        .briefing-books h2 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        .briefing-books > p { font-family: var(--font-serif); color: var(--ivory-dim); }
+        .briefing-books-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+        .briefing-books-grid img { width: 100%; }
+        .briefing-books-grid h3 { font-size: 1.1rem; margin: 0.75rem 0; }
+        .briefing-books-grid .btn { width: 100%; padding: 0.95rem 0.5rem; letter-spacing: 0.06em; white-space: normal; }
 
         @media (max-width: 600px) {
             .kidon-banner {
-                font-size: 0.66rem;
+                font-size: 0.72rem;
                 letter-spacing: 0.25em;
                 padding: 0.7rem 0.5rem;
             }
@@ -310,14 +313,35 @@
         }
     </style>
 </head>
-<body class="briefing-body">
+<body class="briefing-body" id="top">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+        <div class="nav-inner container">
+            <a href="/" class="nav-logo">
+                <span class="nav-logo-mark" aria-hidden="true">MT</span>
+                <span class="nav-logo-text">Moran Tomer</span>
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="/#books"><span>Files ·</span>&nbsp;Books</a></li>
+                <li><a href="/#files"><span>Personnel ·</span>&nbsp;Characters</a></li>
+                <li><a href="/#author"><span>Agent ·</span>&nbsp;About</a></li>
+                <li><a href="/briefing"><span>Recruit ·</span>&nbsp;Newsletter</a></li>
+                <li><a href="/#contact"><span>Comms ·</span>&nbsp;Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
     <!-- TOP CLASSIFICATION BANNER -->
-    <div class="kidon-banner" aria-label="Classification: top secret">
-        סודי ביותר <span>//</span> KIDON
+    <div class="kidon-banner">
+        <bdi lang="he">סודי ביותר</bdi> <span>//</span> KIDON
     </div>
 
-    <main class="briefing-shell">
+    <main class="briefing-shell" id="main">
         <div class="briefing-card">
 
             <div class="briefing-stamp">FILE BRWS-269/4 &middot; ACCESS REQUEST</div>
@@ -333,7 +357,7 @@
 
             <form id="briefingForm" class="briefing-form" novalidate>
                 <div class="briefing-form-row">
-                    <label for="briefing-email" class="briefing-form-label">Operative Channel</label>
+                    <label for="briefing-email" class="briefing-form-label">Operative Channel · Email</label>
                     <input
                         type="email"
                         id="briefing-email"
@@ -344,11 +368,15 @@
                         spellcheck="false"
                     >
                 </div>
+                <label class="form-consent">
+                    <input type="checkbox" id="briefing-consent" name="consent" required>
+                    <span>I agree to receive updates and have read the <a href="/privacy-policy.html">Privacy Policy</a>.</span>
+                </label>
                 <button type="submit" class="briefing-submit">REQUEST BRIEFING ACCESS</button>
-                <p class="briefing-form-error" id="briefingError" hidden></p>
+                <p class="briefing-form-error" id="briefingError" role="alert" hidden></p>
             </form>
 
-            <div class="briefing-success" id="briefingSuccess" hidden>
+            <div class="briefing-success" id="briefingSuccess" role="status" tabindex="-1" hidden>
                 Briefing access granted. Check your inbox &mdash; the file is being delivered now.
             </div>
 
@@ -360,28 +388,41 @@
             </p>
 
         </div>
+
+        <section class="briefing-books" aria-labelledby="briefing-books-title">
+            <h2 id="briefing-books-title">Not ready to enlist? Read the files first.</h2>
+            <p>Retired Mossad. Singapore CISO. Emma Blake beside him. Mei Mei unimpressed.</p>
+            <div class="briefing-books-grid">
+                <div>
+                    <img src="/images/book-3d-mockup-800.webp" srcset="/images/book-3d-mockup-480.webp 480w, /images/book-3d-mockup-800.webp 800w" sizes="(max-width: 640px) 45vw, 300px" alt="Cover of The Brewster Protocol by Moran Tomer" width="800" height="693" loading="lazy">
+                    <h3>The Brewster Protocol</h3>
+                    <a href="https://amazon.com/dp/B0GKRCJ7YR" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Mission 01 on Amazon</a>
+                </div>
+                <div>
+                    <img src="/images/typhon-protocol-3d-800.webp" srcset="/images/typhon-protocol-3d-480.webp 480w, /images/typhon-protocol-3d-800.webp 800w" sizes="(max-width: 640px) 45vw, 300px" alt="Cover of The Typhon Protocol by Moran Tomer" width="800" height="693" loading="lazy">
+                    <h3>The Typhon Protocol</h3>
+                    <a href="https://www.amazon.com/dp/B0H5NTN4X3" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Mission 02 on Amazon</a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- BOTTOM CLASSIFICATION BANNER -->
-    <div class="kidon-banner" aria-label="Classification: top secret">
-        סודי ביותר <span>//</span> KIDON
+    <div class="kidon-banner">
+        <bdi lang="he">סודי ביותר</bdi> <span>//</span> KIDON
     </div>
 
     <script>
         (function () {
-            // ──────────────────────────────────────────────────────────
-            // MAILERLITE CONFIG — replace BRIEFING_FORM_ID with the form
-            // ID from the new "Briefing List" form once it's created in
-            // MailerLite. Until then the form will display an offline
-            // notice instead of submitting.
-            // ──────────────────────────────────────────────────────────
+            // MailerLite "Briefing List" form
             var ACCOUNT_ID = '2026769';
-            var BRIEFING_FORM_ID = '186354256935126422'; // MailerLite "Briefing List" form
+            var BRIEFING_FORM_ID = '186354256935126422';
 
             var form = document.getElementById('briefingForm');
             var success = document.getElementById('briefingSuccess');
             var errorEl = document.getElementById('briefingError');
             var emailInput = document.getElementById('briefing-email');
+            var consentInput = document.getElementById('briefing-consent');
             var submitBtn = form.querySelector('button[type="submit"]');
             var originalLabel = submitBtn.textContent;
 
@@ -403,14 +444,14 @@
                     return;
                 }
 
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'TRANSMITTING...';
-
-                if (!BRIEFING_FORM_ID) {
-                    // Form not yet wired to MailerLite.
-                    showError('BRIEFING_RELAY_OFFLINE — channel pending activation. Please retry shortly.');
+                if (!consentInput.checked) {
+                    showError('CONSENT REQUIRED — please tick the box to receive the file.');
+                    consentInput.focus();
                     return;
                 }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'TRANSMITTING...';
 
                 var mlData = new FormData();
                 mlData.append('fields[email]', email);
@@ -420,17 +461,52 @@
                 fetch('https://assets.mailerlite.com/jsonp/' + ACCOUNT_ID + '/forms/' + BRIEFING_FORM_ID + '/subscribe', {
                     method: 'POST',
                     body: mlData
-                }).then(function () {
+                }).then(function (res) {
+                    return res.json();
+                }).then(function (json) {
+                    // MailerLite answers 200 even when it rejects a signup.
+                    if (!json.success) throw new Error('Signup rejected');
                     form.hidden = true;
                     success.hidden = false;
+                    success.focus({ preventScroll: true });
                     // Optional: scroll the success block into view on small screens.
-                    success.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                    success.scrollIntoView({ block: 'center' });
                 }).catch(function () {
-                    showError('TRANSMISSION FAILED — please retry.');
+                    showError('TRANSMISSION FAILED — check your email address and retry.');
                 });
             });
         })();
     </script>
 
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <div class="footer-brand">
+                    <span class="footer-mark" aria-hidden="true">MT</span>
+                    <div>
+                        <strong>Moran Tomer</strong>
+                        <span>The Brewster Protocols</span>
+                    </div>
+                </div>
+                <p class="footer-note">Mei Mei &amp; Oliver Publishing</p>
+            </div>
+            <nav class="footer-nav" aria-label="Footer">
+                <a href="/#books">Books</a>
+                <a href="/#files">Characters</a>
+                <a href="/#author">About</a>
+                <a href="/briefing">Newsletter briefing</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/#contact">Contact</a>
+                <a href="/privacy-policy.html">Privacy Policy</a>
+            </nav>
+            <div class="footer-right">
+                <a href="mailto:moran@morantomer.com" class="footer-mail">moran@morantomer.com</a>
+                <p>© 2026 Moran Tomer. All rights reserved.</p>
+                <a href="#top" class="footer-top">↑ Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js?v=20261229" defer></script>
 </body>
 </html>
