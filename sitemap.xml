@@ -24,4 +24,34 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+    <url>
+        <loc>https://morantomer.com/files/emma-blake.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://morantomer.com/files/mei-mei.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://morantomer.com/files/rebecca.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://morantomer.com/sample-brewster-protocol.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://morantomer.com/sample-typhon-protocol.html</loc>
+        <lastmod>2026-12-28</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
 </urlset>
