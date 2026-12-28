@@ -24,7 +24,7 @@
 
     <link rel="preload" as="font" type="font/woff2" href="fonts/oswald-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="fonts/jetbrains-mono-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20261229">
+    <link rel="stylesheet" href="styles.css?v=20261230">
     <script>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json">
 {
@@ -50,7 +50,6 @@
         "@id": "https://morantomer.com/#author"
       },
       "datePublished": "2026-04-11",
-      "bookFormat": "https://schema.org/EBook",
       "image": "https://morantomer.com/images/book-3d-mockup.webp",
       "description": "That was not in the job description.",
       "url": "https://amazon.com/dp/B0GKRCJ7YR",
@@ -62,7 +61,26 @@
           "@id": "https://morantomer.com/#author"
         }
       },
-      "position": 1
+      "position": 1,
+      "workExample": [
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/EBook",
+          "url": "https://amazon.com/dp/B0GKRCJ7YR"
+        },
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/Paperback",
+          "isbn": "9789819464333",
+          "numberOfPages": 354
+        },
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/Hardcover",
+          "isbn": "9789819464340",
+          "numberOfPages": 260
+        }
+      ]
     },
     {
       "@type": "Book",
@@ -72,7 +90,6 @@
         "@id": "https://morantomer.com/#author"
       },
       "datePublished": "2026-09-01",
-      "bookFormat": "https://schema.org/EBook",
       "image": "https://morantomer.com/images/typhon-protocol-3d.webp",
       "description": "New Mission. Worse Odds. Same Suit.",
       "url": "https://www.amazon.com/dp/B0H5NTN4X3",
@@ -84,7 +101,26 @@
           "@id": "https://morantomer.com/#author"
         }
       },
-      "position": 2
+      "position": 2,
+      "workExample": [
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/EBook",
+          "url": "https://www.amazon.com/dp/B0H5NTN4X3"
+        },
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/Paperback",
+          "isbn": "9789819464043",
+          "numberOfPages": 376
+        },
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/Hardcover",
+          "isbn": "9789819464050",
+          "numberOfPages": 276
+        }
+      ]
     }
   ]
 }
@@ -187,9 +223,8 @@
                             <p class="book-blurb">Josh Brewster walked away from Mossad five years ago. Now he's a cybersecurity executive in Singapore, fighting budget meetings instead of terrorists. Then the CIA shows up at his office with a body count and a deadline — forty-three agents dead, and number forty-four is next.</p>
                             <ul class="book-meta">
                                 <li><span>Published</span><strong>April 11, 2026</strong></li>
-                                <li><span>Format</span><strong>Kindle Edition</strong></li>
-                                <!-- TODO-MORAN: Book 1 page count (Amazon lists the Kindle edition at 261 pages; confirm before publishing) -->
-                                <!-- TODO-MORAN: Book 1 other formats (paperback, hardcover, Kindle Unlimited, audio). Amazon also shows paperback and hardcover -->
+                                <li><span>Format</span><strong>Kindle · Paperback · Hardcover</strong></li>
+                                <li><span>Pages</span><strong>354 (paperback)</strong></li>
                                 <li><span>Reading order</span><strong>First</strong></li>
                             </ul>
                             <div class="book-badges">
@@ -215,9 +250,8 @@
                             <p class="book-kicker"><em>Mei Mei's position on the matter remains unchanged.</em></p>
                             <ul class="book-meta">
                                 <li><span>Published</span><strong>September 1, 2026</strong></li>
-                                <li><span>Format</span><strong>Kindle Edition</strong></li>
-                                <!-- TODO-MORAN: Book 2 page count (Amazon lists the Kindle edition at 385 pages; confirm before publishing) -->
-                                <!-- TODO-MORAN: Book 2 other formats (paperback, hardcover, Kindle Unlimited, audio). Amazon showed Kindle only when checked on 28 Dec 2026 -->
+                                <li><span>Format</span><strong>Kindle · Paperback · Hardcover</strong></li>
+                                <li><span>Pages</span><strong>376 (paperback)</strong></li>
                                 <li><span>Reading order</span><strong>Second</strong></li>
                             </ul>
                             <div class="book-actions">
@@ -409,14 +443,34 @@
                     <details>
                         <summary>Which formats are available?</summary>
                         <div>
-                            <p>Both books are available as Kindle Editions.</p>
-                            <!-- TODO-MORAN: confirm paperback, hardcover, Kindle Unlimited and audio before adding them here -->
+                            <p>Both books are available as Kindle, paperback and hardcover editions.</p>
+                            <!-- TODO-MORAN: confirm Kindle Unlimited and audio before adding them here -->
                         </div>
                     </details>
                     <details>
                         <summary>Where can I buy the books?</summary>
                         <div>
-                            <p>On Amazon: <a href="https://amazon.com/dp/B0GKRCJ7YR" target="_blank" rel="noopener noreferrer">The Brewster Protocol</a> and <a href="https://www.amazon.com/dp/B0H5NTN4X3" target="_blank" rel="noopener noreferrer">The Typhon Protocol</a>.</p>
+                            <p>Online and through bookshops around the world, including:</p>
+                            <ul>
+                                <li><strong>Amazon</strong>, The Brewster Protocol: <a href="https://www.amazon.com/dp/B0GKRCJ7YR" target="_blank" rel="noopener noreferrer">Kindle<span class="visually-hidden"> of The Brewster Protocol</span></a>, <a href="https://www.amazon.com/dp/9819464331" target="_blank" rel="noopener noreferrer">paperback<span class="visually-hidden"> of The Brewster Protocol</span></a>, <a href="https://www.amazon.com/dp/981946434X" target="_blank" rel="noopener noreferrer">hardcover<span class="visually-hidden"> of The Brewster Protocol</span></a></li>
+                                <li><strong>Amazon</strong>, The Typhon Protocol: <a href="https://www.amazon.com/dp/B0H5NTN4X3" target="_blank" rel="noopener noreferrer">Kindle<span class="visually-hidden"> of The Typhon Protocol</span></a>, <a href="https://www.amazon.com/dp/9819464048" target="_blank" rel="noopener noreferrer">paperback<span class="visually-hidden"> of The Typhon Protocol</span></a>, <a href="https://www.amazon.com/dp/9819464056" target="_blank" rel="noopener noreferrer">hardcover<span class="visually-hidden"> of The Typhon Protocol</span></a></li>
+                                <li><strong>Walmart</strong>: <a href="https://www.walmart.com/ip/The-Brewster-Protocols-The-Brewster-Protocol-That-Was-Not-in-the-Job-Description-Book-1-Paperback-9789819464333/20321418668" target="_blank" rel="noopener noreferrer">The Brewster Protocol, paperback</a></li>
+                                <li><strong>Barnes &amp; Noble</strong>: <a href="https://www.barnesandnoble.com/w/the-brewster-protocol-moran-tomer/1150288873" target="_blank" rel="noopener noreferrer">The Brewster Protocol, paperback and hardcover</a></li>
+                                <li><strong>Thalia (Germany)</strong>: <a href="https://www.thalia.de/suche?sq=9789819464050" target="_blank" rel="noopener noreferrer">The Typhon Protocol, hardcover</a></li>
+                            </ul>
+                            <p>Other stores carry them too. Stock and editions vary by store.</p>
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Can my local bookshop order a printed copy?</summary>
+                        <div>
+                            <p>Yes. The printed books are distributed internationally through IngramSpark, so most bookshops can order them. Give them the ISBN:</p>
+                            <ul>
+                                <li>The Brewster Protocol, paperback: <span class="isbn">9789819464333</span></li>
+                                <li>The Brewster Protocol, hardcover: <span class="isbn">9789819464340</span></li>
+                                <li>The Typhon Protocol, paperback: <span class="isbn">9789819464043</span></li>
+                                <li>The Typhon Protocol, hardcover: <span class="isbn">9789819464050</span></li>
+                            </ul>
                         </div>
                     </details>
                     <details>
