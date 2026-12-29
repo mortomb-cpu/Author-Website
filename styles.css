@@ -705,15 +705,18 @@ section[id], main[id] { scroll-margin-top: 5rem; }
 .teaser h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); margin-bottom: 1rem; }
 .teaser p { color: var(--ivory-dim); max-width: 52ch; margin: 0 auto 1.75rem; }
 
+#mission-02 { scroll-margin-top: 6rem; }
+.book-ku { margin: 1rem 0 0; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ivory-dim); }
+
 /* Sample chapters */
 .sample { max-width: 760px; padding-top: 3.5rem; padding-bottom: 4rem; }
 .sample-head { text-align: center; margin-bottom: 3rem; }
 .sample-head h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); margin-bottom: 0.75rem; }
-.sample-body { font-size: 1.12rem; line-height: 1.8; }
+.sample-body { max-width: 62ch; margin: 0 auto; font-size: 1.12rem; line-height: 1.7; text-align: left; overflow-wrap: break-word; }
 .sample-cover { display: block; width: min(260px, 70%); height: auto; margin: 1.25rem auto; }
-.sample-class { margin-top: 1rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
-.sample-pending { padding: 2rem 1.25rem; border: 1px solid var(--border-soft); color: var(--ivory-dim); }
-.sample-pending p { margin: 1.75rem 0; text-align: center; }
+.sample-class { margin: 1rem 0 0.5rem; font-family: var(--font-mono); font-size: 0.95rem; font-weight: 500; line-height: 1.6; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+.sample-byline { font-style: italic; color: var(--ivory-dim); }
+.scene-break { margin: 2.25rem 0; text-align: center; letter-spacing: 0.3em; color: var(--amber); }
 .redacted { display: grid; gap: 0.7rem; }
 .redacted i { display: block; height: 1rem; background: var(--bg-raised); }
 .redacted i:nth-child(3n+2) { width: 92%; }
@@ -721,6 +724,9 @@ section[id], main[id] { scroll-margin-top: 5rem; }
 .redacted i:last-child { width: 58%; }
 .sample-end { margin-top: 3.5rem; }
 .sample-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+@media (max-width: 480px) {
+    .book-actions .btn, .sample-actions .btn { width: 100%; padding: 0.95rem 0.75rem; letter-spacing: 0.08em; white-space: normal; text-align: center; }
+}
 .sample-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; margin-top: 2rem; }
 .sample-nav a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-mono); font-size: 0.8rem; }
 
